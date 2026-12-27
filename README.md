@@ -12,7 +12,7 @@ Everything runs on your own computer: the agent tools (MCP), the studio, the sty
 Do these in order. Tell the person before you start: it downloads about 1.5 GB and takes 5 to 15 minutes the first time.
 
 1. Check the computer: a Mac with macOS 14 or later and 5 GB free. It does not run on Linux or Windows; stop there and say so.
-2. Get the code: `git clone https://github.com/lucidnas/clip-finisher.git && cd clip-finisher`.
+2. Get the code: `git clone https://github.com/aymtechmedia/clip-finisher.git && cd clip-finisher`.
 3. Run `./setup.sh`. It is safe to run again. If it stops, it says what is missing: do that, then run it again.
 4. It ends with one line for each coding agent. Run the line for yours. New tools appear in your next session, not in this one.
 5. No need to wait for a new session: every tool also works from the command line, with the same names and answers.
