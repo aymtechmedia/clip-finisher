@@ -1,0 +1,2 @@
+/* Paper: the untouched speaker, one small line of captions above the head, paper visuals on the chest. */
+.sub { position: absolute; left: 0; width: var(--w); text-align: center; white-space: nowrap; font: 48px/1.2 "CF Semi"; letter-spacing: -.02em; color: #fff; text-shadow: 0 1px 3px #000a, 0 2px 18px #000a; }

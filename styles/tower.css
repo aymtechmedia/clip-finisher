@@ -1,0 +1,8 @@
+/* Tower: a tall white word behind the head, with orange outlines climbing out of it. */
+.hero { font-family: "CF Tall"; }
+.lit { position: relative; color: #fff; }
+.echo { position: absolute; left: 0; top: 0; color: transparent; -webkit-text-stroke: 4px var(--accent); }
+.e1 { opacity: 0.95; } .e2 { opacity: 0.55; } .e3 { opacity: 0.25; }
+.lead { font-family: "CF Semi"; font-size: 50px; }
+.behind .lead { margin-top: -84px; }
+.low { color: var(--accent); text-shadow: 0 6px 34px #000c; }

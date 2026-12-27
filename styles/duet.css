@@ -1,0 +1,6 @@
+/* Duet: a thin italic leads in, tall capitals make the point, one lemon word lands it. All of it beside the head. */
+.run { position: absolute; white-space: nowrap; line-height: 1; color: #fff; }
+.i { font-family: "CF Script"; font-style: italic; letter-spacing: -0.02em; text-shadow: 0 2px 16px #0007; }
+.b, .y { font-family: "CF Narrow"; letter-spacing: -0.012em; text-shadow: 0 5px 26px #0007; }
+.y { color: var(--accent); }
+.y .w { transform-origin: 0 60%; }

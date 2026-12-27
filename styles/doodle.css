@@ -1,0 +1,6 @@
+/* Doodle: marker pen, written as it is said, the words that matter underlined. */
+.w { font-family: "CF Marker"; letter-spacing: -.01em; -webkit-text-stroke: 7px #15130fcc; paint-order: stroke fill; text-shadow: 0 5px 0 #15130f99, 0 4px 30px #000b; }
+.w.k { color: var(--accent); }
+.mark { position: absolute; overflow: visible; }
+.mark { filter: drop-shadow(0 3px 0 #15130faa); }
+.mark path { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }

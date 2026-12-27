@@ -1,0 +1,20 @@
+{
+ "note": "Approximate. The platforms do not publish one agreed set of numbers for normal posts and the apps change often. Measure a real screenshot and correct the numbers here; everything else follows. Zones are in pixels of a 1080x1920 (or 1920x1080) video. bar: height of the app's own bar under the video, as a share of the screen. fit: cover = the video fills the space and loses a little at the sides; contain = the whole video is shown.",
+ "platforms": [
+  {"id":"tiktok","name":"TikTok","format":"tall","screen":[393,852],"bar":0.062,"fit":"cover","zones":[
+    {"name":"the tabs at the top","x":0,"y":0,"w":1080,"h":190},
+    {"name":"the like and share buttons","x":940,"y":860,"w":140,"h":740},
+    {"name":"the caption","x":0,"y":1600,"w":1080,"h":320}]},
+  {"id":"reels","name":"Reels","format":"tall","screen":[393,852],"bar":0.094,"fit":"contain","zones":[
+    {"name":"the title bar at the top","x":0,"y":0,"w":1080,"h":210},
+    {"name":"the like and share buttons","x":940,"y":1080,"w":140,"h":620},
+    {"name":"the caption","x":0,"y":1610,"w":1080,"h":310}]},
+  {"id":"shorts","name":"Shorts","format":"tall","screen":[393,852],"bar":0.094,"fit":"contain","zones":[
+    {"name":"the search bar at the top","x":0,"y":0,"w":1080,"h":120},
+    {"name":"the like and share buttons","x":940,"y":900,"w":140,"h":760},
+    {"name":"the title and channel name","x":0,"y":1620,"w":1080,"h":300}]},
+  {"id":"youtube","name":"YouTube","format":"wide","screen":[393,852],"bar":0.094,"fit":"contain","zones":[
+    {"name":"the progress bar","x":0,"y":1030,"w":1920,"h":50},
+    {"name":"the length badge on the thumbnail","x":1640,"y":950,"w":280,"h":80,"first":true}]}
+ ]
+}

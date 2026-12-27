@@ -1,0 +1,6 @@
+/* Sunburst: turning retro rays, chunky cream letters with a solid navy block shadow. */
+.hero { font-family: "CF Chunky"; letter-spacing: -0.02em; }
+.lit, .low .slide { color: var(--accent); text-shadow: 2px 2px 0 #1b204a, 4px 4px 0 #1b204a, 6px 6px 0 #1b204a, 8px 8px 0 #1b204a, 10px 10px 0 #1b204a, 12px 12px 0 #1b204a; }
+.lead { font: 46px/1.1 "CF Chunky"; letter-spacing: -0.01em; color: #1b204a; text-shadow: none; }
+.under { color: #fff4d8; text-shadow: 2px 2px 0 #1b204a, 4px 4px 0 #1b204a, 5px 5px 0 #1b204a; }
+.low .slide { color: #ffd23f; }

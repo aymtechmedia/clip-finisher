@@ -1,0 +1,170 @@
+{
+  "title": "The golden recipe for modern AI",
+  "card_y": 1130,
+  "cards": [
+    {
+      "type": "title",
+      "from": 0,
+      "until": 4,
+      "text": "the recipe behind\nmodern AI",
+      "small": "(in 40 seconds)"
+    },
+    {
+      "type": "grid",
+      "from": 4,
+      "until": 10,
+      "full": 7,
+      "cols": 6,
+      "rows": 4,
+      "icons": [
+        "cat",
+        "car",
+        "tree",
+        "dog",
+        "cup",
+        "boat",
+        "bird",
+        "house",
+        "chair",
+        "apple",
+        "fish",
+        "bike",
+        "flower"
+      ],
+      "tag": {
+        "text": "IMAGENET"
+      },
+      "stamp": {
+        "text": "15 MILLION IMAGES",
+        "at": 5
+      },
+      "cell": 118
+    },
+    {
+      "type": "tree",
+      "from": 10,
+      "until": 16,
+      "root": "things",
+      "step": 0.5,
+      "branches": [
+        {
+          "name": "animals",
+          "icons": [
+            "dog",
+            "cat"
+          ]
+        },
+        {
+          "name": "vehicles",
+          "icons": [
+            "car",
+            "boat"
+          ]
+        },
+        {
+          "name": "plants",
+          "icons": [
+            "tree",
+            "flower"
+          ]
+        }
+      ],
+      "stamp": {
+        "text": "22,000 CONCEPTS",
+        "at": 14
+      }
+    },
+    {
+      "type": "big",
+      "from": 17,
+      "until": 24,
+      "text": "2012"
+    },
+    {
+      "type": "title",
+      "from": 33,
+      "until": 37,
+      "text": "the birth of\nmodern AI",
+      "size": 124
+    },
+    {
+      "type": "define",
+      "from": 50,
+      "until": 58,
+      "term": "ImageNet challenge",
+      "means": "A yearly contest: can a computer\nname what is in the photo?"
+    },
+    {
+      "type": "row",
+      "from": 58,
+      "until": 63,
+      "h": 400,
+      "items": [
+        {
+          "icon": "gpu",
+          "at": 58
+        },
+        {
+          "icon": "gpu",
+          "at": 59
+        }
+      ],
+      "stamp": {
+        "text": "2 NVIDIA GPUs",
+        "at": 61
+      }
+    },
+    {
+      "type": "net",
+      "from": 66,
+      "until": 71,
+      "icon": "cat",
+      "says": "cat",
+      "says_at": 69,
+      "tag": {
+        "text": "NEURAL NETWORK",
+        "at": 67,
+        "kind": "white"
+      }
+    },
+    {
+      "type": "title",
+      "from": 72,
+      "until": 77,
+      "text": "3 ingredients",
+      "size": 132
+    },
+    {
+      "type": "row",
+      "from": 77,
+      "h": 500,
+      "plus": true,
+      "items": [
+        {
+          "icon": "photos",
+          "name": "big data",
+          "at": 77
+        },
+        {
+          "icon": "net",
+          "name": "neural network",
+          "at": 79
+        },
+        {
+          "icon": "gpu",
+          "name": "GPUs",
+          "at": 82
+        }
+      ],
+      "tag": {
+        "text": "THE GOLDEN RECIPE",
+        "at": 87,
+        "kind": "gold"
+      },
+      "answer": {
+        "text": "= modern AI",
+        "at": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Chalk: a classroom board, marker words written on as they are said, a loop drawn round the second line. */
+.hero { font-family: "CF Marker"; letter-spacing: -0.01em; }
+.lit { color: var(--accent); }
+.lead { font: 66px/1 "CF Hand"; letter-spacing: 0; color: #ffe14a; text-shadow: none; }
+.under { color: #fff; text-shadow: 0 2px 10px #000c, 0 0 34px #000c; }
+.low { color: #fff; text-shadow: 0 4px 12px #000a, 0 0 40px #000c; }
+.loop { position: absolute; left: 0; top: 0; }
+.loop path { fill: none; stroke: #ffe14a; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 1; filter: drop-shadow(0 3px 8px #000a); }

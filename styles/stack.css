@@ -1,0 +1,4 @@
+/* Stack: tall words slam into a block, the one that matters in colour. */
+#veil { position: absolute; inset: 0; z-index: 2; background: linear-gradient(#0000 38%, #000000a8 72%); }
+.w { font-family: "CF Tall"; text-shadow: 0 6px 30px #000a; }
+.w.k { color: var(--accent); }

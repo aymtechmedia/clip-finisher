@@ -1,0 +1,7 @@
+/* Chrome: polished metal letters in the real room, second line on dark glass. */
+.hero { font-family: "CF Black"; letter-spacing: -0.045em; }
+.lit { background: linear-gradient(180deg, #ffffff 24%, #93a7bf 41%, #ffffff 49%, #34455b 51%, #9db0c6 65%, #ffffff 78%); -webkit-background-clip: text; color: transparent; padding: 0 0.06em; margin: 0 -0.06em; filter: drop-shadow(0 10px 26px #000a); }
+.shine { position: absolute; left: 0; top: 0; color: transparent; background: linear-gradient(105deg, #fff0 42%, #ffffff 50%, #fff0 58%) no-repeat; background-size: 220% 100%; -webkit-background-clip: text; }
+.lead { font: 50px/1.1 "CF Semi"; letter-spacing: -0.02em; }
+.low { color: #fff; }
+.low .slide { background: #0b1017c9; border: 2px solid #ffffff2e; border-radius: 0.24em; padding: 0 0.2em; line-height: 1.24; }

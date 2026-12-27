@@ -1,0 +1,14 @@
+/* Halo: a soft light around the speaker, a calm title above, idea cards that connect, and full-screen lines for the lesson. */
+#dark { position: absolute; inset: 0; z-index: 2; background: #06090b; opacity: 0; }
+#stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 520px; z-index: 4; background: linear-gradient(#0000, #06090bdd 62%, #06090b); }
+em, .state .k { font-family: "Playfair Display"; font-style: italic; font-weight: 600; color: var(--accent); letter-spacing: -0.03em; }
+.title { position: absolute; left: 0; width: 1080px; top: 172px; text-align: center; font-family: "CF Semi"; line-height: 1.1; letter-spacing: -0.035em; color: #fff; white-space: nowrap; }
+.card { position: absolute; top: 312px; width: 390px; padding: 16px 26px 20px; border-radius: 22px; background: #0c1214e6; border: 2px solid #7cf5d64d; color: #fff; }
+.card small { display: block; font: 28px/1.2 "CF Semi"; letter-spacing: 0.06em; color: var(--accent); }
+.card b { display: block; font: 54px/1.1 "CF Semi"; letter-spacing: -0.03em; }
+.arrow { position: absolute; left: 501px; top: 352px; }
+.arrow path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.state { position: absolute; text-wrap: balance; left: 96px; width: 890px; top: 640px; font: 124px/1.04 "CF Semi"; letter-spacing: -0.045em; color: #fff; }
+.state i { display: block; width: 120px; height: 7px; margin-bottom: 44px; background: var(--accent); transform-origin: 0 50%; }
+.strip { position: absolute; top: 1262px; padding: 14px 26px; border-radius: 14px; background: #0a0f11d9; color: #fff; font: 50px/1.1 "CF Semi"; white-space: nowrap; }
+.strip .k { color: var(--accent); }

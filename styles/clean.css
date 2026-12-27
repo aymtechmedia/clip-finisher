@@ -1,0 +1,2 @@
+/* Clean: small, white and quiet. Each word clears out of a blur as it is said. */
+.w { font-family: "CF Semi"; letter-spacing: -.025em; text-shadow: 0 1px 4px #000b, 0 2px 14px #0009, 0 4px 44px #000c; }

@@ -1,0 +1,14 @@
+{
+ "palettes": [
+  {"id":"primary","name":"Primary","ink":"#1B1F2A","colors":["#2B50C8","#FFC93C","#F2674A"]},
+  {"id":"signal","name":"Signal","ink":"#1A1A17","colors":["#FFD92E","#F3EFE2","#FF8A3D"]},
+  {"id":"ember","name":"Ember","ink":"#15232A","colors":["#FF7A2F","#FFD9A0","#2C7A8C"]},
+  {"id":"velvet","name":"Velvet","ink":"#2A0D14","colors":["#A3243F","#EBCB8B","#D98C5F"]},
+  {"id":"steel","name":"Steel","ink":"#17202B","colors":["#6F8BA8","#DCE4EC","#A9BBCD"]},
+  {"id":"press","name":"Press","ink":"#1E1A17","colors":["#DE3B2B","#EFE6CC","#8C8377"]},
+  {"id":"sunset","name":"Sunset","ink":"#1D2A4A","colors":["#F4631E","#FFC24B","#3E6FA3"]},
+  {"id":"sage","name":"Sage","ink":"#2B2A26","colors":["#8A9A7B","#E3C9A0","#C9795A"]},
+  {"id":"meadow","name":"Meadow","ink":"#14392B","colors":["#3FA77A","#FFE36B","#FF9A76"]}
+ ],
+ "styles": {"paper":"primary","marquee":"signal","tower":"ember","premiere":"velvet","chrome":"steel","poster":"press","sunburst":"sunset","gallery":"sage","chalk":"meadow"}
+}

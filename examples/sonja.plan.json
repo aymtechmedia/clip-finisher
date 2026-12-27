@@ -1,0 +1,11 @@
+{
+  "title": "The key to feeling loved",
+  "low_y": 1230,
+  "beats": [
+    {"top": {"lead": [0, 5], "hero": [6, 6]}, "low": {"lead": [7, 8], "hero": [9, 9]}},
+    {"top": {"lead": [10, 14], "hero": [15, 16]}},
+    {"top": {"lead": [17, 19], "hero": [20, 20]}, "low": {"lead": [21, 21], "hero": [22, 23]}},
+    {"top": {"hero": [24, 24]}, "low": {"lead": [25, 25], "hero": [26, 26]}},
+    {"top": {"lead": [27, 30], "hero": [31, 33]}, "low": {"lead": [34, 38], "hero": [39, 41]}}
+  ]
+}

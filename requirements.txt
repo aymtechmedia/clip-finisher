@@ -1,0 +1,9 @@
+# what scripts/*.py need; made for Python 3.10 to 3.12 (setup.sh uses 3.12)
+faster-whisper==1.2.1
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pillow==12.3.0
+# faster-whisper asks for any version of these, and av 18 broke it on 2026-12-25
+av==17.1.0
+ctranslate2==4.8.0
+onnxruntime==1.23.2

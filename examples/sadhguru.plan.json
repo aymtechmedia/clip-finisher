@@ -1,0 +1,11 @@
+{
+  "title": "Wise or wounded",
+  "low_y": 1330,
+  "beats": [
+    {"top": {"lead": [0, 3], "hero": [4, 5]}},
+    {"top": {"lead": [6, 7], "hero": [8, 8]}, "low": {"lead": [9, 9], "hero": [10, 10]}},
+    {"top": {"lead": [11, 13], "hero": [14, 14]}, "low": {"hero": [15, 15]}},
+    {"top": {"lead": [16, 18], "hero": [19, 19]}, "low": {"lead": [20, 23], "hero": [24, 24]}},
+    {"top": {"lead": [25, 27], "hero": [28, 28]}}
+  ]
+}

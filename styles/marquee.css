@@ -1,0 +1,5 @@
+/* Marquee: one huge lit word behind the head, a thin line leading into it, a second line across the chest. */
+.hero { font-family: "CF Heavy"; letter-spacing: -0.05em; }
+.dim { position: absolute; left: 0; top: 0; color: var(--accent); opacity: 0.32; }
+.lit { position: relative; color: var(--accent); }
+.low { color: #fff; text-shadow: 0 6px 34px #000c; }

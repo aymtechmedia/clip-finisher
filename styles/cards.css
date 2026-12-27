@@ -1,0 +1,41 @@
+/* Paper cut-out visuals (scripts/visuals.py). Loaded for any style whose plan has "cards". */
+@font-face { font-family: "CF Read"; src: url("assets/fonts/Newsreader-Variable.ttf"); font-weight: 200 800; }
+@font-face { font-family: "CF Grot"; src: url("assets/fonts/Bricolage-Variable.ttf"); font-weight: 200 800; font-stretch: 75% 100%; }
+.card { position: absolute; transform-origin: 50% 50%; }
+.drift { position: absolute; inset: 0; transform-origin: 50% 40%; }
+.sheet-in { position: absolute; left: 0; top: 0; }
+.sheet-in > .torn { position: absolute; display: block; }
+.ic { display: block; overflow: visible; }
+.edge { position: absolute; left: 0; right: 0; text-align: center; z-index: 5; }
+.strip { display: inline-block; padding: 15px 26px 14px; font: 800 34px/1.1 "CF Wide"; font-stretch: 108%; letter-spacing: .035em; white-space: nowrap; }
+.strip.blue { background: #2B50C8; color: var(--on-main, #fff); }
+.strip.gold { background: #FFC93C; color: #1B1F2A; }
+.strip.white { background: #FBFAF6; color: #1B1F2A; }
+.ph { position: absolute; display: flex; align-items: center; justify-content: center; border: 5px solid #fff; box-shadow: 0 0 0 1.5px #1B1F2A2b, 0 3px 7px #1B1F2A33; }
+.def { position: absolute; left: 56px; top: 40px; color: #1B1F2A; }
+.def h3 { position: relative; display: inline-block; font: 560 76px/1.1 "CF Read"; letter-spacing: -.02em; }
+.def h3 em, .ans em { position: relative; font-style: normal; }
+.hl { position: absolute; left: -10px; right: -14px; bottom: 6px; height: 46%; background: #FFC93C; transform-origin: 0 50%; clip-path: polygon(0 12%, 40% 0, 100% 8%, 99% 92%, 55% 100%, 1% 90%); }
+.def p { margin-top: 16px; font: 420 45px/1.22 "CF Read"; color: #3d4350; }
+.def p span { display: block; }
+.wires { position: absolute; left: 0; top: 0; }
+.ln { fill: none; stroke: #1B1F2A; stroke-width: 4; stroke-dasharray: 1; }
+.node { position: absolute; transform: translate(-50%, -50%); padding: 10px 22px; font: 560 40px/1.1 "CF Read"; color: #1B1F2A; background: #FBFAF6; border: 4px solid #1B1F2A; white-space: nowrap; }
+.node.root { background: #FFC93C; }
+.leaf { position: absolute; }
+.slab { position: absolute; left: -200px; right: -200px; text-align: center; font: 800 330px/1 "CF Grot"; font-stretch: 90%; letter-spacing: -.055em; color: #FBFAF6; text-shadow: 0 3px 4px #0005, 0 16px 40px #0008; }
+.slab.back { top: -14px; color: #FFC93C; letter-spacing: -.045em; }
+.stk { position: absolute; left: 0; top: 0; }
+.stk img { position: absolute; display: block; }
+.it { position: absolute; text-align: center; }
+.it .ic { margin: 0 auto; }
+.it span { display: block; margin-top: 10px; font: 560 42px/1.1 "CF Read"; color: #1B1F2A; letter-spacing: -.01em; }
+.plus { position: absolute; width: 60px; text-align: center; font: 700 92px/1 "CF Grot"; color: #1B1F2A; }
+.ans { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; font: 620 76px/1.1 "CF Read"; letter-spacing: -.02em; color: #1B1F2A; }
+.net .wr { fill: none; stroke: #ffffff6e; stroke-width: 2.4; stroke-dasharray: 1; }
+.net .go { fill: none; stroke: #FFC93C; stroke-width: 8; stroke-linejoin: round; stroke-dasharray: 1; }
+.net .nd { fill: #FBFAF6; stroke: #1B1F2A; stroke-width: 4; }
+.out { position: absolute; left: 672px; top: 214px; width: 150px; padding: 14px 0 16px; text-align: center; font: 620 58px/1 "CF Read"; color: #1B1F2A; background: #FFC93C; }
+.ttl { position: absolute; left: 0; width: 1080px; text-align: center; font: 700 112px/1.0 "CF Grot"; font-stretch: 92%; letter-spacing: -.035em; color: #fff; text-shadow: 0 2px 5px #0006, 0 10px 44px #000a; }
+.ttl span { display: block; }
+.ttl .small { margin-top: 22px; font-weight: 420; font-size: 58px; letter-spacing: -.03em; }

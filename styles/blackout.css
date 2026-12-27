@@ -1,0 +1,5 @@
+/* Blackout: the room falls to black, the key word burns behind the head like a neon sign, captions sit in tight pills. */
+.ticker { position: absolute; display: flex; white-space: nowrap; font-family: "CF Wide"; font-weight: 850; font-stretch: 125%; line-height: 1.1; letter-spacing: -0.02em; }
+.neon { color: var(--accent); text-shadow: 0 0 12px #ff4a26cc, 0 0 44px #ff4a2688, 0 0 110px #ff2a0a66; }
+.pill { position: absolute; top: 1236px; padding: 12px 26px 16px; border-radius: 20px; background: #0b0c12e0; color: #fff; font: 64px/1.12 "CF Semi"; letter-spacing: -0.02em; white-space: nowrap; }
+.pill.key { background: var(--accent); font: italic 600 70px/1.1 "Playfair Display"; letter-spacing: -0.02em; padding: 6px 30px 16px; box-shadow: 0 0 50px #ff4a2677; }

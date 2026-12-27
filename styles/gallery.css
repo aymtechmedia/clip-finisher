@@ -1,0 +1,6 @@
+/* Gallery: a photo card on a clean page, the head standing out of it, black serif above. */
+.hero { font-family: "CF Serif"; letter-spacing: -0.035em; }
+.lit { color: var(--accent); }
+.lead { font: 50px/1.1 "CF Semi"; letter-spacing: -0.03em; color: #6d665d; text-shadow: none; }
+.under { color: #fff; text-shadow: 0 2px 20px #000b; }
+.low { font-style: italic; color: #fff; text-shadow: 0 4px 34px #000c; }

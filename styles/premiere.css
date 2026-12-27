@@ -1,0 +1,5 @@
+/* Premiere: a film title. Cream serif behind the head, wine-red room, italic lines like subtitles. */
+.hero { font-family: "CF Serif"; letter-spacing: -0.03em; }
+.lit { color: var(--accent); text-shadow: 0 0 60px #f4e4c13d; }
+.lead, .under { font: italic 62px/1.05 "CF Serif"; letter-spacing: -0.01em; color: #fff3da; }
+.low { color: #ffd766; text-shadow: 0 4px 30px #000d, 0 0 70px #000a; }

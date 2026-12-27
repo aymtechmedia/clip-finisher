@@ -1,0 +1,12 @@
+work/
+out/
+bin/
+node_modules/
+__pycache__/
+.DS_Store
+._*
+.env
+/pictures/
+.venv/
+/.setup.log
+.dev.vars

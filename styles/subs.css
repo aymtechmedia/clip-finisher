@@ -1,0 +1,4 @@
+/* The free styles: words only. Every word has its own place (scripts/subs.py). */
+.front .w { position: absolute; line-height: 1; white-space: nowrap; color: #fff; }
+.in { position: absolute; inset: 0; }
+.w b { font-weight: inherit; display: inline-block; }

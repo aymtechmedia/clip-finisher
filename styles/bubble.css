@@ -1,0 +1,3 @@
+/* Bubble: one white bubble that stretches to each new line while the words turn dark. */
+.front .w { font-family: "CF Semi"; letter-spacing: -.025em; color: #12141A; }
+#bubble { position: absolute; left: 0; display: block; background: #fff; border-radius: 30px; box-shadow: 0 10px 40px #0006; }

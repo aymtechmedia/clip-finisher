@@ -1,0 +1,38 @@
+@font-face { font-family: "CF Light"; src: url("assets/fonts/InterDisplay-Light.otf"); }
+@font-face { font-family: "CF Semi"; src: url("assets/fonts/InterDisplay-SemiBold.otf"); }
+@font-face { font-family: "CF Heavy"; src: url("assets/fonts/InterDisplay-ExtraBold.otf"); }
+@font-face { font-family: "CF Tall"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "CF Serif"; src: url("assets/fonts/DMSerifDisplay-Regular.ttf"); }
+@font-face { font-family: "CF Serif"; font-style: italic; src: url("assets/fonts/DMSerifDisplay-Italic.ttf"); }
+@font-face { font-family: "CF Chunky"; src: url("assets/fonts/BowlbyOne-Regular.ttf"); }
+@font-face { font-family: "CF Marker"; src: url("assets/fonts/PermanentMarker-Regular.ttf"); }
+@font-face { font-family: "CF Hand"; src: url("assets/fonts/GochiHand-Regular.ttf"); }
+@font-face { font-family: "CF Narrow"; src: url("assets/fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "CF Script"; font-style: italic; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); }
+@font-face { font-family: "CF Black"; src: url("assets/fonts/Archivo-Black.ttf"); }
+@font-face { font-family: "CF Wide"; src: url("assets/fonts/Archivo-Variable.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: #000; }
+#root, #stage, .zoom { position: absolute; inset: 0; }
+#root { overflow: hidden; background: #000; }
+.zoom { transform-origin: 50% var(--head); }
+video { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); object-fit: cover; }
+.behind { position: absolute; inset: 0; z-index: 2; }
+.front, .cap { position: absolute; inset: 0; z-index: 5; }
+.cap { display: flex; justify-content: center; }
+.w { display: inline-block; }
+/* Shared by the styles built on one huge word behind the head. */
+.lead { position: absolute; left: 0; width: var(--w); text-align: center; font: 54px/1.1 "CF Light"; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 14px #000a; }
+.hero { position: absolute; left: -200px; width: calc(var(--w) + 400px); text-align: center; line-height: 1.21; white-space: nowrap; }
+.slide { display: inline-block; position: relative; }
+.under { font: 52px/1.15 "CF Semi"; letter-spacing: -0.025em; text-shadow: 0 0 6px #000c, 0 2px 26px #000, 0 0 60px #000; }
+/* Brand kit: a small logo. scripts/logo.py picks the place, or the person drags it. */
+#brand img { position: absolute; width: 92px; height: 92px; border-radius: 26px; object-fit: contain; box-shadow: 0 4px 18px #0006; }
+.wide #brand img { width: 84px; height: 84px; }
+/* 16:9: visuals are drawn on the same 1080-wide sheet and moved to the empty right half. */
+.wide .cardg { inset: auto; left: 890px; top: -900px; width: 1080px; height: 1920px; }
+/* 9:16: keep visuals above every app's caption and left of its buttons (checked with the studio's fit check). */
+.tall.s-paper .cardg:has(.card) { scale: .82; translate: 0 -46px; transform-origin: 510px 1040px; }
+.tall:not(.s-paper) .cardg:has(.card) { scale: .62; translate: 0 -34px; transform-origin: 510px 1440px; }
+.wide .wlow { position: absolute; left: 0; right: 0; bottom: 58px; display: flex; justify-content: center; align-items: baseline; gap: 22px; }
+.wide .wlow > * { position: static; width: auto; }

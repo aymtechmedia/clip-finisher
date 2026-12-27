@@ -1,0 +1,21 @@
+[
+ {"id":"punch","name":"Punch","feel":"Loud and quick","about":"Heavy capitals with a black edge; the word being said jumps and lights up","good":"Advice, business, comedy, anything fast","needs":"beats","wide":true,"words":true},
+ {"id":"clean","name":"Clean","feel":"Calm and simple","about":"Small white words that clear out of a blur as they are said","good":"Interviews, serious topics, brands","needs":"beats","wide":true,"words":true},
+ {"id":"bubble","name":"Bubble","feel":"Friendly and neat","about":"One white bubble that stretches from line to line while its words turn dark","good":"Tips, tutorials, everyday talk","needs":"beats","wide":true,"words":true},
+ {"id":"slide","name":"Slide","feel":"Bright and playful","about":"A coloured box travels from word to word","good":"Lists, explainers, energetic speakers","needs":"beats","wide":true,"words":true},
+ {"id":"glow","name":"Glow","feel":"Soft and cinematic","about":"A glowing serif, the word that matters large and slanted","good":"Stories, wisdom, relationships","needs":"beats","wide":true,"words":true},
+ {"id":"stack","name":"Stack","feel":"Big and rhythmic","about":"Tall words slam into a block, the one that matters in colour","good":"Motivation, sport, strong opinions","needs":"beats","wide":true,"words":true},
+ {"id":"roll","name":"Roll","feel":"Modern and editorial","about":"Large tight letters on the left that roll up from behind an edge","good":"Tech, design, founders","needs":"beats","wide":true,"words":true},
+ {"id":"doodle","name":"Doodle","feel":"Warm and hand-made","about":"Marker pen, written as it is said, with the words that matter underlined","good":"Teaching, family, personal stories","needs":"beats","wide":true,"words":true},
+ {"id":"paper","name":"Paper","feel":"Smart and warm","about":"The untouched speaker with torn paper, drawings, photo cut-outs and diagrams landing on the words","good":"Explainers: companies, science, money, history","needs":"none","wide":true},
+ {"id":"marquee","name":"Billboard","feel":"Loud and bright","about":"One huge lit yellow word behind the head","good":"Advice, lists, hot takes","needs":"beats","cutout":true,"wide":true},
+ {"id":"tower","name":"Tower","feel":"Bold and sporty","about":"A tall white word with orange outlines climbing out of it","good":"Ambition, business, competition","needs":"beats","cutout":true,"wide":true},
+ {"id":"premiere","name":"Premiere","feel":"Elegant, like a film title","about":"Cream serif letters in a wine-red room","good":"Film, art, life stories","needs":"beats","cutout":true,"wide":true},
+ {"id":"chrome","name":"Chrome","feel":"Sleek and premium","about":"Polished metal letters in the darkened room","good":"Psychology, tech, business","needs":"beats","cutout":true,"wide":true},
+ {"id":"poster","name":"Poster","feel":"Graphic and artistic","about":"Black and white paper cut-out on a red disc","good":"Quotes and culture","needs":"beats","cutout":true,"wide":false},
+ {"id":"sunburst","name":"Sunburst","feel":"Retro and playful","about":"Turning rays behind the speaker","good":"One-liners, humour, sport","needs":"beats","cutout":true,"wide":false},
+ {"id":"gallery","name":"Gallery","feel":"Clean and calm","about":"A photo card on a white page, the head standing out of it","good":"Relationships, wellness","needs":"beats","cutout":true,"wide":false},
+ {"id":"chalk","name":"Chalk","feel":"Friendly, hand-made","about":"Handwriting on a classroom board","good":"Teaching and wisdom","needs":"beats","cutout":true,"wide":false},
+ {"id":"marker","name":"Marker","feel":"Clear and editorial","about":"The quote as a scrolling page with a lime highlighter","good":"Strong quotes, news, opinion","needs":"marker","cutout":true,"wide":false},
+ {"id":"duet","name":"Duet","feel":"Editorial and stylish","about":"Thin italics, tall capitals and one lemon word beside the head","good":"Fashion, culture, founders","needs":"duet","cutout":true,"wide":false}
+]

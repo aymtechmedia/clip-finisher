@@ -1,0 +1,5 @@
+/* Roll: big, tight and left-aligned; words roll up from behind an edge. */
+#veil { position: absolute; inset: 0; z-index: 2; background: linear-gradient(#0000 40%, #0000009e 76%); }
+.front .w { font-family: "CF Heavy"; letter-spacing: -.045em; overflow: hidden; padding-left: 8px; }
+.w b { line-height: 1.2; }
+.w.k { color: var(--accent); }

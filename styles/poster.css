@@ -1,0 +1,9 @@
+/* Poster: a printed cut-out on paper with a red disc, black type behind, paper strips in front. */
+.hero { font-family: "CF Tall"; letter-spacing: -0.005em; }
+.lit { color: var(--accent); }
+.lead { font: 56px/1.1 "CF Tall"; letter-spacing: 0.005em; text-transform: uppercase; color: var(--accent); text-shadow: none; }
+.under { transform: rotate(-1.5deg); }
+.under .w { background: #fbf6ea; padding: 4px 9px 6px; margin: 0 -8px; color: var(--accent); }
+.low { transform: rotate(-1.5deg); margin-top: 14px; }
+.low.odd { transform: rotate(1.5deg); }
+.low .slide { background: var(--accent); color: #fbf6ea; line-height: 1.16; padding: 0 0.16em 0.04em; box-shadow: 0 12px 26px #0005; }

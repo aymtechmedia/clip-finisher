@@ -1,0 +1,4 @@
+/* Glow: a film-title serif that comes out of the light. */
+#veil { position: absolute; inset: 0; z-index: 2; background: radial-gradient(120% 70% at 50% 34%, #0000 40%, #080402b8 100%), linear-gradient(#0000 45%, #0a0502a6 78%); }
+.w { font-family: "CF Serif"; letter-spacing: -.012em; color: #FFF9EE; text-shadow: 0 0 22px #FFE9C4a6, 0 0 70px #FFC98066, 0 2px 10px #0009; }
+.w.it { font-style: italic; color: var(--accent); text-shadow: 0 0 26px #FFE2B0cc, 0 0 90px #FFB95C99, 0 2px 12px #0009; }

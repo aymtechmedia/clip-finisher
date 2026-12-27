@@ -1,0 +1,39 @@
+{
+  "name": "clip-finisher-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "bun server.ts",
+    "mcp": "bun mcp.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/google-sans-flex": "^5.3.5",
+    "@hyperframes/player": "^0.10.68",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@phosphor-icons/react": "^2.1.10",
+    "@radix-ui/react-slot": "^1.5.4",
+    "@radix-ui/react-tooltip": "^1.5.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
