@@ -11,7 +11,7 @@ export const WORK = process.env.CLIP_WORK || join(ROOT, "work"), OUT = process.e
 export const PY = process.env.CLIP_PY || [join(ROOT, ".venv/bin/python"), join(homedir(), ".pyenv/versions/clip-extractor-env/bin/python")].find((p) => existsSync(p)) || join(ROOT, ".venv/bin/python"); // setup.sh makes .venv
 
 export const Id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/, "use small letters, numbers and dashes");
-export type Style = { id: string; name: string; feel: string; about: string; good: string; needs: "beats" | "marker" | "duet" | "none"; wide: boolean; cutout?: boolean; words?: boolean }; // cutout: the speaker is cut out of the video, which is the paid part
+export type Style = { id: string; name: string; feel: string; about: string; good: string; needs: "beats" | "marker" | "duet" | "none"; wide: boolean; cutout?: boolean; words?: boolean }; // cutout: the speaker is cut out of the video
 export const STYLES: Style[] = JSON.parse(readFileSync(join(import.meta.dir, "data/styles.json"), "utf8"));
 export const PLATFORMS = JSON.parse(readFileSync(join(import.meta.dir, "data/platforms.json"), "utf8")).platforms as { id: string; name: string; format: Format }[];
 export const PALETTES = JSON.parse(readFileSync(join(import.meta.dir, "data/palettes.json"), "utf8")) as { palettes: { id: string; name: string; ink: string; colors: string[] }[]; styles: Record<string, string> };
@@ -62,12 +62,9 @@ export const cutsNote = (cuts?: number[]) => (cuts?.length ? `The camera changes
 export const wipe = (d: string) => { if (/^cf-[\w-]+$/.test(basename(d)) && existsSync(d)) Bun.spawnSync(["/bin/rm", "-rf", "--", d]); };
 
 // ---------------------------------------------------------------- pictures: the library, and the person's own
-export type Picture = { id: string; name: string; group: string; tags: string[]; tier: "free" | "pro" | "mine"; w?: number; h?: number; kb?: number };
+export type Picture = { id: string; name: string; group: string; tags: string[]; tier: "library" | "mine"; w?: number; h?: number; kb?: number };
 export const LIB = join(ROOT, "library"), MINE = process.env.CLIP_PICTURES || join(ROOT, "pictures");
-// Every style is open on every Mac for now. CLIP_PLAN=free shows what somebody without Pro gets. A label, not a lock: there is no sign-in or payment yet.
-export const pro = () => process.env.CLIP_PLAN !== "free";
 export const pictures = (): Picture[] => [...read<Picture[]>(join(MINE, "items.json"), []), ...read<Picture[]>(join(LIB, "items.json"), [])];
-export const open = (p: Picture) => p.tier !== "pro" || pro();
 export const pictureFile = (id: string) => [join(MINE, `${id}.svg`), join(LIB, "pictures", `${id}.svg`)].find((f) => existsSync(f)) ?? join(LIB, "items.json");
 // Drawing styles beside the plain stickers. One is offered for a clip only when every picture in it has been drawn that way, so two styles never mix.
 export const DRAWINGS = [{ id: "ink", name: "Brush and ink" }, { id: "cutout", name: "Cut paper" }, { id: "engraving", name: "Engraving" }];
@@ -78,27 +75,26 @@ export const thumb = (id: string) => [join(MINE, `${id}.png`), join(LIB, "thumbs
 export const used = (p: Record<string, any>): string[] => { const out = new Set<string>(); for (const c of Array.isArray(p.cards) ? p.cards : []) for (const v of [c?.picture, c?.icon, ...(c?.icons ?? []), ...(c?.items ?? []).map((i: any) => i?.icon), ...(c?.branches ?? []).flatMap((b: any) => b?.icons ?? [])]) if (typeof v === "string") out.add(v); return [...out]; };
 export function mayUse(p: Record<string, any>) {
   const all = new Map(pictures().map((x) => [x.id, x]));
-  for (const id of used(p)) { const x = all.get(id); if (!x) throw new Error(`There is no picture called "${id}". Use search_pictures to find one that is there.`); if (!open(x)) throw new Error(`"${x.name}" is a Pro picture. Choose a free one.`); }
+  for (const id of used(p)) { const x = all.get(id); if (!x) throw new Error(`There is no picture called "${id}". Use search_pictures to find one that is there.`); }
 }
 const stem = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/(ies)$/, "y").replace(/(ing|es|s|ed)$/, "");
 export function search(query: string, group?: string): Picture[] {
   const ask = query.split(/[\s,]+/).map(stem).filter((x) => x.length > 1);
   return pictures().filter((p) => !group || p.group === group).map((p) => { const name = p.name.split(" ").map(stem), tags = p.tags.map(stem);
     return { p, n: ask.reduce((n, a) => n + (name.includes(a) ? 5 : tags.includes(a) ? 3 : [...name, ...tags].some((t) => a.length > 4 && t.length > 4 && (t.startsWith(a) || a.startsWith(t))) ? 1 : 0), 0) }; })
-    .filter((x) => !ask.length || x.n > 0).sort((a, b) => b.n - a.n || Number(open(b.p)) - Number(open(a.p))).map((x) => x.p);
+    .filter((x) => !ask.length || x.n > 0).sort((a, b) => b.n - a.n).map((x) => x.p);
 }
 
 // The plan as this style uses it: what the clip has, with anything the style still needs written by the studio.
-export const planFor = (id: string, style: string, format: Format) => complete(plan(id), style, STYLES.find((s) => s.id === style)?.needs ?? "none", format === "wide", words(id), pictures().filter(open));
-export const locked = (style: string) => { const s = STYLES.find((x) => x.id === style); return s?.cutout && !pro() ? `${s.name} cuts the speaker out of the video, which is part of Pro. The subtitle styles and Paper are free.` : null; };
+export const planFor = (id: string, style: string, format: Format) => complete(plan(id), style, STYLES.find((s) => s.id === style)?.needs ?? "none", format === "wide", words(id), pictures());
 // Cutting out the speaker is for shorts: a minute, and a second for rounding.
 export const SHORT = 61;
-export const usual = (seconds = 0) => (pro() && seconds <= SHORT ? "marquee" : "punch");
+export const usual = (seconds = 0) => (seconds <= SHORT ? "marquee" : "punch");
 export function long(id: string, style: string) { const n = prep(id)?.duration ?? 0, s = STYLES.find((x) => x.id === style);
   return s?.cutout && n > SHORT ? `${s.name} cuts the speaker out of the video, which is for shorts of up to one minute. This clip is ${Math.round(n)} seconds. Make it shorter (trim_clip), or use a subtitle style.` : null; }
 export function can(id: string, style: string, format: Format): string | null {
   const s = STYLES.find((x) => x.id === style); if (!s) return `There is no style called "${style}".`;
-  const no = locked(style) ?? long(id, style); if (no) return no;
+  const no = long(id, style); if (no) return no;
   if (format === "wide" && !s.wide) return `${s.name} is 9:16 only for now.`;
   if (!words(id).length) return "This clip has no words yet.";
   if (format === "wide" && prep(id)?.tall_only) return "This footage has more than one person or camera. Only 9:16 can keep to one person at a time.";

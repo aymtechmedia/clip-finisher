@@ -1,6 +1,8 @@
 # Clip Finisher
 
-Video editing for your coding agent. Give it a podcast or a talk, say what you want, and get back a finished short with every word landing on the voice.
+**Premium short edits, free.** Nineteen styles like the ones creators pay editors for: huge words behind the speaker's head, captions that hit the voice, drawings and diagrams that land on the word. Give your coding agent a podcast or a talk and get back a finished short. No account, no watermark.
+
+See all nineteen: https://clipfinisher.pages.dev
 
     video + seconds to keep -> prep.py -> words + cut-out -> plan.json -> plates.py -> build.py -> HyperFrames -> out/*.mp4
 
@@ -36,11 +38,12 @@ A Mac with macOS 14 or later and about 5 GB free. One command installs everythin
 
 It works without an agent too: `bun studio/server.ts`, then open http://localhost:4870.
 
-## Free and Pro styles
-Ten styles put words behind the speaker, so the speaker is cut out of the video. Those are Pro, and only for clips of up to one minute.
-The other nine are free, for any clip: eight subtitle styles with nothing but moving words over the untouched video, and Paper, which adds pictures.
+## Styles
+All nineteen are free. The tools take the id, in small letters.
 
-Pro is only a label for now: there is no sign-in or payment, and every style is open.
+- **Subtitles only**, for any clip: Punch, Clean, Bubble, Slide, Glow, Stack, Roll, Doodle. Moving words over the untouched video.
+- **With pictures**, for any clip: Paper.
+- **Words behind the speaker**, for clips of up to one minute because the speaker is cut out of the video: Billboard (`marquee`), Tower, Premiere, Chrome, Poster, Sunburst, Gallery, Chalk, Marker, Duet.
 
 ## Several people in the picture
 Only one person is ever on screen: whoever is talking. The picture flips when somebody else talks. Under "Who is on screen" in the studio you can click another face; an agent uses `set_speaker`, also for a stretch of a second or two. 16:9 is refused when it would show two people.
@@ -52,8 +55,6 @@ The studio is a player and light editor at http://localhost:4870. It answers thi
 How it works, and doing it by hand: [SKILL.md](SKILL.md). Before changing the code: [AGENTS.md](AGENTS.md).
 
 `setup.sh` keeps Python and its packages in `.venv` (versions in `requirements.txt`); override with `CLIP_PY`. Exports wait for each other in the studio's own queue.
-
-Free styles: Punch, Clean, Bubble, Slide, Glow, Stack, Roll, Doodle (subtitles only) and Paper. Pro styles: Billboard (`marquee`), Tower, Premiere, Chrome, Poster, Sunburst, Gallery, Chalk, Marker, Duet. The tools take the id, in small letters.
 
 ## Music
 None is included. To offer your own under the voice, put `<id>.m4a` files in `library/music/` with an `items.json`: `[{"id":"calm","name":"Calm","about":"Soft piano","seconds":45}]`. Set them to about -20 LUFS.

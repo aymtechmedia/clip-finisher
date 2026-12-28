@@ -11,7 +11,7 @@ A subtitle style shows every word by itself, a few at a time, and needs no pictu
 - Choose the one or two words that carry each phrase, never "the" or "of". What `lead` holds does not matter here, but every word still belongs to one place.
 - `text_y` (9:16) and `text_y_wide` (16:9) move the middle of the words, in pixels from the top. Leave them out unless see_clip shows the words on something important: they are placed under the chin by themselves.
 - Lines break by themselves, at commas and before small words. Leave a word out with fix_words when it should be heard but not shown.
-- `cards` are ignored in these styles, and come back when the clip changes to Paper or a Pro style.
+- `cards` are ignored in these styles, and come back when the clip changes to Paper or a style with words behind the speaker.
 
 ## beats
 `beats` is a list with one entry per phrase: `{"top":{"lead":[0,2],"hero":[3,3]},"low":{"lead":[4,7],"hero":[8,9]}}`. Each pair is the first and last word number.

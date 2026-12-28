@@ -20,7 +20,7 @@ Without the MCP, the same calls work from a terminal: `bun studio/try-mcp.ts <to
 - **App margins:** `studio/data/platforms.json`. Approximate; correct them from a real screenshot.
 - After changing the engine or a style, run `studio/rebuild.sh` (every page, about 15 s).
 
-- **Pictures:** `library/items.json` lists 120 labelled drawings (20 free, 100 Pro). In a plan: `{"type":"picture","picture":"brain","from":12,"until":18}`, or by name as an icon in `row`, `grid`, `tree`, `net`. `search_pictures` finds them, `add_picture` or `scripts/vectorize.py` turns any picture, or a photo of a person, into the same kind of SVG.
+- **Pictures:** `library/items.json` lists 120 labelled drawings. In a plan: `{"type":"picture","picture":"brain","from":12,"until":18}`, or by name as an icon in `row`, `grid`, `tree`, `net`. `search_pictures` finds them, `add_picture` or `scripts/vectorize.py` turns any picture, or a photo of a person, into the same kind of SVG.
 - **Look before exporting:** `see_clip` gives stills in seconds.
 - **First version without Claude:** `studio/auto.ts` picks big words and pictures. Always improve on it.
 
@@ -87,14 +87,14 @@ under the chin, and ignore `cards`. `text_y` and `text_y_wide` move the middle o
 ## Which style
 | Style | Feels | Good for |
 |---|---|---|
-| punch (free) | loud, quick | advice, business, comedy |
-| clean (free) | calm, simple | interviews, serious topics, brands |
-| bubble (free) | friendly, neat | tips, tutorials, everyday talk |
-| slide (free) | bright, playful | lists, explainers |
-| glow (free) | soft, cinematic | stories, wisdom, relationships |
-| stack (free) | big, rhythmic | motivation, sport, strong opinions |
-| roll (free) | modern, editorial | tech, design, founders |
-| doodle (free) | warm, hand-made | teaching, family, personal stories |
+| punch | loud, quick | advice, business, comedy |
+| clean | calm, simple | interviews, serious topics, brands |
+| bubble | friendly, neat | tips, tutorials, everyday talk |
+| slide | bright, playful | lists, explainers |
+| glow | soft, cinematic | stories, wisdom, relationships |
+| stack | big, rhythmic | motivation, sport, strong opinions |
+| roll | modern, editorial | tech, design, founders |
+| doodle | warm, hand-made | teaching, family, personal stories |
 | marquee | loud, bright | advice, lists, hot takes |
 | tower | bold, sporty | ambition, business, competition |
 | premiere | elegant, cinematic | film, art, life stories |

@@ -77,7 +77,7 @@ New computer, or asked to install or use this? Follow "If you are an AI agent" i
 - `wide.mp4` is the untouched picture; `cut.mp4` is what everything else reads. Trimming starts the choice of people again.
 - The person's notes box in the studio was removed (nobody leaves a note there when they are already talking to their agent). `get_view` still tells the agent what is selected and where the player is.
 - **OpenCV's built-in Haar face finder is not good enough** (tried 2026-12-25): 0 of 21 frames of Sadhguru, 8 of 32 of Jensen with 25 false ones.
-- `CLIP_PLAN=free` shows the free plan. Use `CLIP_WORK`, `CLIP_OUT` and `CLIP_PORT` for a separate copy.
+- Use `CLIP_WORK`, `CLIP_OUT` and `CLIP_PORT` for a separate copy.
 - **Changing `studio/*.ts` changes the live app at once:** every new `mcp.ts` is started fresh from the files while the running server keeps the old code. Restart 4870 soon after.
 
 - **Mac only.** The cut-out (`matte.swift`) and the face finder (`faces.swift`) use Apple's Vision.
@@ -92,3 +92,4 @@ New computer, or asked to install or use this? Follow "If you are an AI agent" i
 - The one-minute rule for cut-outs is `SHORT` in `studio/lib.ts`.
 - **A new script that `build.py` imports must be listed in `inputs()` (`studio/lib.ts`)**, or the studio keeps showing the old page and calls the old export current. This happened with `subs.py`; a test now compares the two.
 - The fit check (`studio/src/measure.ts`) reads `offsetLeft` and friends for these styles: a word that has not landed yet sits there invisible at two or three times its size and gave false warnings.
+- **Chrome and white hair:** its clean-up of window light round the head looks for bright, colourless pixels at the edge, which is also what white hair looks like. It is now limited to places where the room itself is bright (`lit` in `plates.py`). A white object right behind the head can still leave a small trace. Test Chrome on a white-haired speaker in a dark room and on one in front of a window.

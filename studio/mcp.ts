@@ -5,7 +5,7 @@ import { z } from "zod";
 import { join } from "node:path";
 import { openSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { STYLES, StyleId, PaletteId, DrawingId, MusicId, MUSIC, Format, Id, ROOT, cutsNote, locked } from "./lib";
+import { STYLES, StyleId, PaletteId, DrawingId, MusicId, MUSIC, Format, Id, ROOT, cutsNote } from "./lib";
 
 const PORT = Number(process.env.CLIP_PORT || 4870), BASE = `http://localhost:${PORT}`;
 const up = async () => { try { return (await (await fetch(`${BASE}/api/health`, { signal: AbortSignal.timeout(800) })).json()).app === "clip-finisher"; } catch { return false; } };
@@ -37,7 +37,7 @@ const s = new McpServer({ name: "clip-finisher", version: "0.1.0" }, { instructi
   `Turns podcast and talking-head video into finished, styled clips, and shows them in a studio in the person's browser.
 Usual flow: read_video to choose the moments when the person has not -> new_clip (a video link or file and the seconds to keep) -> get_clip to read the numbered words (trim_clip if it starts or ends mid-sentence) -> how_to_plan for the style -> set_plan -> open_studio so the person can watch it -> small changes with set_plan, fix_words or set_look -> see_clip and fix what looks wrong -> export_clip when they are happy.
 Pictures: the library has labelled drawings that land on the words. Always search_pictures before planning visuals, look at the sheet it returns, and use the ones that really show what is said. add_picture turns the person's own picture, or a photo of someone, into the same kind of drawing.
-Styles: eight free subtitle styles put moving words over the untouched video (punch, clean, bubble, slide, glow, stack, roll, doodle), and Paper, also free, adds pictures. The other ten cut the speaker out so words stand behind them. Those are Pro and only for clips of up to one minute. When the person just wants subtitles, use a subtitle style.
+Styles: all nineteen are free. Eight subtitle styles put moving words over the untouched video (punch, clean, bubble, slide, glow, stack, roll, doodle), and Paper adds pictures. The other ten cut the speaker out so words stand behind them. Those are only for clips of up to one minute. When the person just wants subtitles, use a subtitle style.
 You make the creative choices; the person should not need the studio to edit. Call get_view when they say "this", "here" or "that word": it says what is on their screen.
 Exporting saves a file on this computer. Nothing here posts or uploads anything.` });
 const id = Id.describe("The clip's id, from list_clips");
@@ -47,7 +47,7 @@ const register = s.registerTool.bind(s) as any;
 
 s.registerTool("open_studio", { description: "Open the studio (player and light editor) in the person's browser, on one clip or on the library.", inputSchema: { clip: id.optional() } },
   safe(async ({ clip }) => { if (clip) await api(`/api/clips/${clip}`); await start(); if (!process.env.CLIP_NO_OPEN) Bun.spawn(["open", link(clip)]); return `Opened ${link(clip)}`; }));
-s.registerTool("list_styles", { description: "The looks a clip can have, what each suits, and which also work in 16:9.", inputSchema: {}, annotations: { readOnlyHint: true } }, safe(async () => STYLES.map((s) => ({ ...s, ...(locked(s.id) && { locked: locked(s.id) }) }))));
+s.registerTool("list_styles", { description: "The looks a clip can have, what each suits, and which also work in 16:9.", inputSchema: {}, annotations: { readOnlyHint: true } }, safe(async () => STYLES));
 s.registerTool("list_clips", { description: "Every clip in the library.", inputSchema: {}, annotations: { readOnlyHint: true } },
   safe(async () => (await api("/api/clips")).map((c: any) => ({ id: c.id, title: c.title, speaker: c.speaker, seconds: c.duration, style: c.style, format: c.format, studio: link(c.id) }))));
 s.registerTool("get_clip", { description: "One clip: its numbered words with times, its plan, and what is on screen when.", inputSchema: { clip: id }, annotations: { readOnlyHint: true } },
@@ -86,11 +86,10 @@ s.registerTool("set_plan", { description: "Save the plan: which words are big, a
 s.registerTool("search_pictures", { description: "Search the picture library by what is said (\"money growth\", \"brain\", \"danger\"). Returns names, tags and a sheet to look at. Use a name in a plan's cards: {\"type\":\"picture\",\"picture\":\"brain\",\"from\":12,\"until\":18}, or as an icon in row, grid, tree and net. Leave the words out to see everything in a group.",
   inputSchema: { words: z.string().default(""), group: z.string().optional().describe("animals, money, work, health, technology, objects, places or mine"), most: z.number().int().min(1).max(24).default(12) }, annotations: { readOnlyHint: true } },
   async ({ words, group, most }) => { try {
-    const r = await api(`/api/pictures?q=${encodeURIComponent(words)}${group ? `&group=${encodeURIComponent(group)}` : ""}`), top = r.pictures.filter((p: any) => !p.locked).slice(0, most), shut = r.pictures.filter((p: any) => p.locked).length;
-    const more = shut ? ` ${shut} more match in the Pro library.` : "";
-    if (!top.length) return text(`Nothing in the library fits "${words}".${more} Try other words, or another kind of visual such as title, define or big.`);
+    const r = await api(`/api/pictures?q=${encodeURIComponent(words)}${group ? `&group=${encodeURIComponent(group)}` : ""}`), top = r.pictures.slice(0, most);
+    if (!top.length) return text(`Nothing in the library fits "${words}". Try other words, or another kind of visual such as title, define or big.`);
     const img = await fetch(`${BASE}/api/pictures/sheet`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ids: top.map((p: any) => p.id) }) });
-    return { content: [...text(top.map((p: any) => `${p.id}: ${p.tags.join(", ")}`).join("\n") + (more && `\n${more.trim()}`)).content, { type: "image" as const, data: Buffer.from(await img.arrayBuffer()).toString("base64"), mimeType: "image/jpeg" }] };
+    return { content: [...text(top.map((p: any) => `${p.id}: ${p.tags.join(", ")}`).join("\n")).content, { type: "image" as const, data: Buffer.from(await img.arrayBuffer()).toString("base64"), mimeType: "image/jpeg" }] };
   } catch (e: any) { return { ...text(e.message), isError: true }; } });
 s.registerTool("add_picture", { description: "Turn a picture on this computer into a small SVG drawing and add it to the person's own library. The background is removed. look: person for a photo of someone (a poster portrait), flat for drawings, logos and objects.",
   inputSchema: { path: z.string(), name: z.string().describe("Short and plain; it becomes the picture's name in plans"), look: z.enum(["flat", "person"]).optional(), tags: z.string().optional().describe("Words it stands for, so it is found later") } }, safe(async (a) => api("/api/pictures", "POST", a)));

@@ -370,12 +370,15 @@ for n, (f, m) in enumerate(zip(frames(work / "cut.mp4", "bgr24", 3, first, last)
         a, A = e[..., 0], e
     elif style == "chrome":             # the real room, darker and cooler, so the metal shines
         g = grey(bg)[..., None]
+        lit = cv2.resize(cv2.GaussianBlur(cv2.resize(g[..., 0] * (1 - a), (PW // 8, PH // 8), interpolation=cv2.INTER_AREA), (0, 0), K * 6), (PW, PH))
+        lit = lit / np.maximum(cv2.resize(cv2.GaussianBlur(cv2.resize(1 - a, (PW // 8, PH // 8), interpolation=cv2.INTER_AREA), (0, 0), K * 6), (PW, PH)), .02)   # how bright the room is just outside him
         bg = (g + (bg - g) * 0.55) * np.float32([1.16, 1.0, 0.88]) * (0.34 + 0.16 * smooth(0.1, 0.5, yy)) * vig
         person = np.clip((img - 0.5) * 1.08 + 0.51, 0, 1)
         # Window light caught in the edge of the cut-out glows once the room is dark: hand those pixels back to the room.
+        # Only where the room itself is bright there: white hair in a dark room looks just like window light.
         lum, sat = grey(img), img.max(2) - img.min(2)
         rim = 1 - smooth(0.80, 0.99, cv2.resize(cv2.GaussianBlur(cv2.resize(a, (PW // 4, PH // 4)), (0, 0), K * 5), (PW, PH)))
-        spill = cv2.GaussianBlur(rim * smooth(0.40, 0.58, lum) * (1 - smooth(0.14, 0.26, sat)), (0, 0), K * 1.5)[..., None]
+        spill = cv2.GaussianBlur(rim * smooth(0.40, 0.58, lum) * (1 - smooth(0.14, 0.26, sat)) * smooth(0.30, 0.45, lit), (0, 0), K * 1.5)[..., None]
         person = (person * (1 - spill) + img * 0.42 * spill).astype(np.float32)
         a = a * (1 - spill[..., 0])             # and keep them from covering the letters
         A = a[..., None]

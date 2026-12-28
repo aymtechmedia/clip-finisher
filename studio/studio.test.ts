@@ -3,14 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { app, PORT } from "./server";
-import { can, keepParts, trimParts, STYLES, PLATFORMS, PALETTES, LIB, mayUse, pictures, search, used, cameraCuts, cutsNote, wipe, WORK } from "./lib";
+import { can, keepParts, trimParts, STYLES, PLATFORMS, PALETTES, LIB, mayUse, pictures, search, used, cameraCuts, cutsNote, usual, wipe, WORK } from "./lib";
 import { beats, cards, complete } from "./auto";
 import { lines } from "./transcript";
 import { check, lostSides } from "./src/measure";
 import { appsFor, judge } from "./src/logo";
 const at = (path: string, init: RequestInit = {}, host = `localhost:${PORT}`) => app.fetch(new Request(`http://${host}${path}`, { ...init, headers: { host, ...(init.headers as object) } }));
 
-process.env.CLIP_PLAN = "pro"; // these tests are not about the plan; the ones that are set their own
 test("only answers this computer, and not other websites", async () => {
   expect((await at("/api/health")).status).toBe(200);
   expect((await at("/api/health", {}, "evil.example")).status).toBe(403);
@@ -66,7 +65,8 @@ test("the first version made without AI uses every word once, in order, and ends
 });
 test("finds pictures by what is said, and every one has its files", async () => {
   expect(search("wealth").length).toBeGreaterThan(1); expect(search("neuroscience")[0].id).toBe("brain"); expect(search("zzzz")).toEqual([]); expect(search("wall").map((p) => p.id)).not.toContain("wallet");
-  for (const p of pictures()) { expect(await Bun.file(`${LIB}/thumbs/${p.id}.png`).exists() || p.tier === "mine").toBe(true); if (p.tier === "pro") expect(await Bun.file(`${LIB}/pictures/${p.id}.svg`).exists()).toBe(true); }
+  const code = readFileSync(join(import.meta.dir, "../scripts/visuals.py"), "utf8"); // twenty simple ones are drawn in code, the others are files
+  for (const p of pictures()) { expect(await Bun.file(`${LIB}/thumbs/${p.id}.png`).exists() || p.tier === "mine").toBe(true); if (p.tier === "library") expect([p.id, await Bun.file(`${LIB}/pictures/${p.id}.svg`).exists() || code.includes(`"${p.id}": `)]).toEqual([p.id, true]); }
   expect(() => mayUse({ cards: [{ type: "picture", picture: "no-such" }] })).toThrow("no picture called"); expect(used({ cards: [{ icons: ["cat"] }, { items: [{ icon: "gpu" }] }, { branches: [{ icons: ["dog"] }] }] })).toEqual(["cat", "gpu", "dog"]);
 });
 test("pictures: refuses a bad name, file or removal", async () => {
@@ -112,12 +112,13 @@ test("every app view shows every clip: the other shape gets bars and stays insid
     expect(a.x + a.k * w).toBeLessThanOrEqual(W! + .01); expect(a.y + a.k * h).toBeLessThanOrEqual(H! + .01); expect(Math.abs(a.x * 2 + a.k * w - W!)).toBeLessThan(.01); expect(Math.abs(a.y * 2 + a.k * h - H!)).toBeLessThan(.01);
   }
 });
-test("styles that cut the speaker out are Pro, the others are free", () => {
+test("all nineteen styles are open, and none of the texts mention a paid plan", () => {
+  expect(STYLES.length).toBe(19);
   expect(STYLES.filter((s) => !s.cutout).map((s) => s.id)).toEqual(["punch", "clean", "bubble", "slide", "glow", "stack", "roll", "doodle", "paper"]);
-  const ask = (plan: string) => JSON.parse(Bun.spawnSync([process.execPath, "-e", `const L = await import("${import.meta.dir}/lib.ts"); console.log(JSON.stringify([L.locked("marquee"), L.locked("paper"), L.can("none", "chalk", "tall"), L.locked("punch"), L.usual(), L.usual(75)]))`], { env: { ...process.env, CLIP_PLAN: plan } }).stdout.toString());
-  const no = "cuts the speaker out of the video, which is part of Pro. The subtitle styles and Paper are free.";
-  expect(ask("free")).toEqual([`Billboard ${no}`, null, `Chalk ${no}`, null, "punch", "punch"]);
-  expect(ask("pro")).toEqual([null, null, "This clip has no words yet.", null, "marquee", "punch"]);
+  for (const s of STYLES) expect(can("none", s.id, "tall")).toBe("This clip has no words yet.");
+  expect([usual(), usual(75)]).toEqual(["marquee", "punch"]);
+  const root = join(import.meta.dir, "..");
+  for (const f of ["README.md", "SKILL.md", "studio/mcp.ts", "studio/lib.ts", "studio/server.ts", "studio/data/plan-guide.md", "studio/data/styles.json", "studio/src/ui/Inspector.tsx", "studio/src/ui/Pictures.tsx"]) expect(readFileSync(join(root, f), "utf8")).not.toMatch(/\bPro\b|CLIP_PLAN/);
 });
 test("the speaker is only cut out of clips of up to one minute", () => {
   const d = join(WORK, "test-long"); mkdirSync(d, { recursive: true });

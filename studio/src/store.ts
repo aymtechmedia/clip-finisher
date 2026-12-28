@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { Logo } from "./logo";
 export type Format = "tall" | "wide";
-export type Style = { id: string; words?: boolean; name: string; feel: string; about: string; good: string; needs: string; wide: boolean; cutout?: boolean; locked?: boolean };
+export type Style = { id: string; words?: boolean; name: string; feel: string; about: string; good: string; needs: string; wide: boolean; cutout?: boolean };
 export type Zone = { name: string; x: number; y: number; w: number; h: number; first?: boolean };
 export type Platform = { id: string; name: string; format: Format; screen: [number, number]; bar: number; fit: "cover" | "contain"; zones: Zone[] };
 export type Block = { g: number; lane: "big" | "words" | "visual"; s: number; e: number; text: string; words: number[]; card?: number; type?: string };
@@ -13,7 +13,7 @@ export type Clip = Omit<Summary, "styles"> & { brand?: string; palette?: string;
   page: { duration: number; width: number; height: number; accent: string; blocks: Block[]; report: string[]; logo?: Logo | null } | null };
 export type Job = { id: string; clip: string; what: string; state: string; step: string; error?: string; started: number; result?: any };
 
-type S = { setup: { pro: boolean; styles: Style[]; palettes: { palettes: { id: string; name: string; ink: string; colors: string[] }[]; styles: Record<string, string> }; drawings: { id: string; name: string }[]; music: { id: string; name: string; about: string }[]; platforms: Platform[]; brands: Brand[] } | null; clips: Summary[] | null; clip: Clip | null; rev: number; pics: number; jobs: Record<string, Job>; path: string; error: string;
+type S = { setup: { styles: Style[]; palettes: { palettes: { id: string; name: string; ink: string; colors: string[] }[]; styles: Record<string, string> }; drawings: { id: string; name: string }[]; music: { id: string; name: string; about: string }[]; platforms: Platform[]; brands: Brand[] } | null; clips: Summary[] | null; clip: Clip | null; rev: number; pics: number; jobs: Record<string, Job>; path: string; error: string;
   platform: string; zones: boolean; selected: number | null; want: { id: string; style: string; format: Format } | null; ready: string[] };
 export const useS = create<S>(() => ({ setup: null, clips: null, clip: null, rev: 0, pics: 0, jobs: {}, path: location.pathname, error: "", platform: "none", zones: true, selected: null, want: null, ready: [] }));
 export const set = useS.setState, get = useS.getState;

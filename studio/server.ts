@@ -120,7 +120,7 @@ app.onError((e, c) => c.json({ error: e instanceof z.ZodError ? e.issues.map((i)
 const body = async <T>(c: any, s: z.ZodType<T>): Promise<T> => s.parse(await c.req.json());
 
 app.get("/api/health", (c) => c.json({ app: "clip-finisher", version: 1 }));
-app.get("/api/setup", (c) => c.json({ styles: L.STYLES.map((s) => ({ ...s, locked: !!L.locked(s.id) })), pro: L.pro(), palettes: L.PALETTES, drawings: L.DRAWINGS, music: L.MUSIC, platforms: L.PLATFORMS, brands: L.brands() }));
+app.get("/api/setup", (c) => c.json({ styles: L.STYLES, palettes: L.PALETTES, drawings: L.DRAWINGS, music: L.MUSIC, platforms: L.PLATFORMS, brands: L.brands() }));
 app.get("/api/clips", (c) => c.json(L.ids().map(L.summary).sort((a, b) => b.created.localeCompare(a.created))));
 // Stills of the clip as it is now, without exporting it, so Claude can look at its own work.
 app.post("/api/clips/:id/see", async (c) => {
@@ -149,7 +149,7 @@ app.post("/api/uploads", async (c) => {
 });
 
 // ---------------------------------------------------------------- pictures
-app.get("/api/pictures", (c) => { const all = L.search(c.req.query("q") ?? "", c.req.query("group") || undefined), has = L.pictures(); return c.json({ pictures: all.map((p) => ({ ...p, locked: !L.open(p) })), total: has.length, pro: L.pro(), groups: [...new Set(has.map((p) => p.group))] }); });
+app.get("/api/pictures", (c) => { const all = L.search(c.req.query("q") ?? "", c.req.query("group") || undefined), has = L.pictures(); return c.json({ pictures: all, total: has.length, groups: [...new Set(has.map((p) => p.group))] }); });
 app.post("/api/pictures/sheet", async (c) => {
   const { ids } = await body(c, z.object({ ids: z.array(L.Id).min(1).max(24) })), f = join(tmpdir(), `cf-sheet-${Math.random().toString(36).slice(2)}.jpg`);
   try { await sh([L.PY, "scripts/sheet.py", f, ...ids.filter((i) => L.thumb(i)).map((i) => `${i}=${L.thumb(i)}`)]); return new Response(await Bun.file(f).arrayBuffer(), { headers: { "content-type": "image/jpeg" } }); } finally { rmSync(f, { force: true }); }
@@ -181,7 +181,7 @@ const New = z.object({ source: z.string().min(1), start: z.number().min(0), end:
   show: z.string().max(80).optional(), style: L.StyleId.optional(), format: L.Format.default("tall"), brand: L.Id.optional() })
   .refine((v) => v.end - v.start >= 3 && v.end - v.start <= 180, "a clip is 3 to 180 seconds long");
 app.post("/api/clips", async (c) => {
-  const asked = await body(c, New), b = { ...asked, style: asked.style ?? L.usual(asked.end - asked.start) }, shut = L.locked(b.style); if (shut) throw new Error(shut); if (/^(www\.|m\.)?[a-z0-9-]+\.[a-z]{2,}\//i.test(b.source)) b.source = `https://${b.source}`; // a link copied without https
+  const asked = await body(c, New), b = { ...asked, style: asked.style ?? L.usual(asked.end - asked.start) }; if (/^(www\.|m\.)?[a-z0-9-]+\.[a-z]{2,}\//i.test(b.source)) b.source = `https://${b.source}`; // a link copied without https
   const isUrl = /^https?:\/\//.test(b.source);
   if (isUrl && !/^https:\/\//.test(b.source)) throw new Error("Use an https link.");
   if (!isUrl && !existsSync(b.source)) throw new Error(`I can't find the file ${b.source}`);
@@ -216,7 +216,7 @@ app.post("/api/clips", async (c) => {
     step("Timing the words and finding the speaker");
     await queued(`${id} prep`, 2, [L.PY, "scripts/prep.py", src, L.dir(id), "--keep", ...keep.map(([a, z]) => `${a}-${z}`)]);
     if (!L.words(id).length) throw new Error("No words could be made out in that part of the video.");
-    L.write(join(L.dir(id), "plan.json"), autoplan(b.title, L.words(id), L.pictures().filter(L.open)));
+    L.write(join(L.dir(id), "plan.json"), autoplan(b.title, L.words(id), L.pictures()));
     const followed = L.people(id); if (followed) { const { cuts: _, ...k } = L.clip(id); L.saveClip(k); } // the speaker is followed from camera to camera, so nothing to warn about
     const note = followed ? "" : L.cutsNote(cuts), narrow = b.format === "wide" && L.prep(id)?.tall_only; if (narrow) { b.format = "tall"; L.saveClip({ ...L.clip(id), format: "tall" }); }
     const over = L.long(id, b.style); if (over) { b.style = L.usual(L.SHORT + 1); L.saveClip({ ...L.clip(id), style: b.style }); } // too long to cut the speaker out: words only
@@ -244,7 +244,7 @@ app.post("/api/clips/:id/trim", async (c) => { // start and end on exact words
     await Promise.allSettled([...framing].filter(([k]) => k.startsWith(id + " ")).map(([, p]) => p));
     step("Trimming and timing the words"); await queued(`${id} trim`, 2, [L.PY, "scripts/prep.py", p.source, L.dir(id), "--keep", ...keep.map(([a, z]) => `${a}-${z}`)]);
     // the word numbers have moved and every framed version is the old length
-    copyFileSync(join(L.dir(id), "plan.json"), join(L.dir(id), "plan.before-trim.json")); L.write(join(L.dir(id), "plan.json"), autoplan(L.clip(id).title, L.words(id), L.pictures().filter(L.open)));
+    copyFileSync(join(L.dir(id), "plan.json"), join(L.dir(id), "plan.before-trim.json")); L.write(join(L.dir(id), "plan.json"), autoplan(L.clip(id).title, L.words(id), L.pictures()));
     for (const s of L.STYLES) for (const f of ["tall", "wide"] as L.Format[]) rmSync(join(L.dir(id), L.cut(s.id, f)), { recursive: true, force: true });
     const k = L.clip(id); if (!L.can(id, k.style, k.format)) await ensure(id, k.style, k.format, step);
     return { id, words: L.words(id).length, next: "The plan was started again and the word numbers may have changed: read get_clip again, then write the plan again." };
